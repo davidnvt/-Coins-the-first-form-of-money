@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: Coins – the first form of money | Nguyễn Văn Thắng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-body: #f0f4fa;
+            --text-primary: #1a2c3e;
+            --accent: #b8860b;
+            --accent-light: #fef5e6;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+            --card-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+        body { font-family: 'Inter', sans-serif; background: #eef2f9; height: 100vh; overflow: hidden; font-size: 0.8rem; color: #1e2f3c; }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-section { width: 55%; background: #fff; overflow-y: auto; padding: 1.6rem 1.8rem; border-right: 1px solid var(--border-light); }
+        .quiz-section { width: 45%; background: #f8fafd; overflow-y: auto; padding: 1.6rem 1.5rem; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #e9ecef; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        
+        h1 { font-family: 'Merriweather', serif; font-size: 1.5rem; font-weight: 700; color: #8b5a2b; margin-bottom: 0.4rem; }
+        .brand-link { display: inline-flex; align-items: center; gap: 8px; background: #f1f5f9; padding: 5px 14px; border-radius: 60px; font-weight: 500; font-size: 0.7rem; color: #1e5f7a; text-decoration: none; transition: 0.2s; margin-bottom: 0.5rem; }
+        .brand-group { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin: 0.3rem 0 0.8rem; }
+        .badge-passage { background: #eef2fa; padding: 5px 12px; border-radius: 60px; font-size: 0.65rem; font-weight: 500; color: #2c5a6e; }
+        
+        p { font-family: 'Merriweather', serif; font-size: 0.75rem; line-height: 1.65; margin-bottom: 0.9rem; text-align: justify; }
+        .para-with-drop { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 1rem; }
+        .para-label { font-weight: 800; font-size: 0.9rem; background: #eef2f9; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 30px; flex-shrink: 0; color: #8b5a2b; }
+        .para-content { flex: 1; }
+        .drop-slot-passage {
+            background: #f8f9fc;
+            border: 2px dashed #b9c4cf;
+            border-radius: 20px;
+            min-width: 200px;
+            max-width: 100%;
+            text-align: left;
+            padding: 5px 12px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            color: #2c5a6e;
+            display: inline-block;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        .drop-slot-passage.drag-over { background: #e0f0e8; border-color: #2c9c6e; }
+        .drop-slot-passage.filled { background: #e6f4ea; border: 2px solid #2c9c6e; color: #1f5e3a; cursor: grab; }
+        
+        .quiz-card { background: var(--quiz-bg); border-radius: 22px; margin-bottom: 24px; padding: 1.1rem 1.3rem; box-shadow: var(--card-shadow); border: 1px solid #eef2f8; }
+        .section-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.8rem; color: #1f3e48; border-left: 4px solid var(--accent); padding-left: 10px; }
+        .headings-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: #fefaf0;
+            padding: 12px;
+            border-radius: 28px;
+            border: 1px solid #ffe1b3;
+            min-height: 70px;
+        }
+        .heading-drag {
+            background: white;
+            border: 2px solid #b8860b;
+            border-radius: 40px;
+            padding: 5px 16px;
+            font-weight: 600;
+            font-size: 0.7rem;
+            cursor: grab;
+            user-select: none;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            white-space: nowrap;
+            display: inline-block;
+        }
+        .heading-drag:active { cursor: grabbing; }
+        
+        .mc-options { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
+        .mc-option { display: flex; align-items: center; gap: 8px; background: #f9f9ff; padding: 6px 12px; border-radius: 40px; border: 1px solid #e0e6f0; }
+        .mc-option label { font-size: 0.75rem; font-weight: 500; }
+        .summary-input { display: inline-block; width: 110px; margin: 0 5px; vertical-align: middle; }
+        .summary-input input { width: 100%; padding: 5px 8px; font-size: 0.7rem; border-radius: 40px; border: 1.5px solid #d0dae5; text-align: center; background: white; font-weight: 500; }
+        
+        .btn-submit { background: #8b5a2b; color: white; border: none; padding: 10px 18px; border-radius: 44px; font-weight: 700; font-size: 0.75rem; cursor: pointer; width: 100%; transition: 0.2s; margin-top: 12px; }
+        .btn-submit:hover { background: #6b3f1c; transform: scale(0.98); }
+        .score-area { background: linear-gradient(105deg, #1f3e48, #17323b); border-radius: 40px; padding: 10px 18px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; color: white; font-weight: 600; font-size: 0.8rem; }
+        .reset-quiz { background: rgba(255,255,245,0.2); border: none; color: white; border-radius: 40px; padding: 5px 14px; cursor: pointer; font-size: 0.7rem; }
+        .reset-quiz:hover { background: rgba(255,255,245,0.35); }
+        .explanation-box { background: #eef2f9; border-radius: 16px; padding: 10px 14px; font-size: 0.7rem; margin-top: 8px; border-left: 4px solid var(--accent); display: none; line-height: 1.45; }
+        .explanation-box.show { display: block; }
+        .disabled-ui input:disabled, .disabled-ui select:disabled, .disabled-ui .heading-drag { opacity: 0.7; cursor: not-allowed; }
+        @media (max-width: 950px) { body { overflow: auto; height: auto; } .dashboard { flex-direction: column; } .reading-section, .quiz-section { width: 100%; height: auto; } }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-section">
+        <div>
+            <h1><i class="fas fa-coins"></i> Coins – the first form of money</h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> Nguyễn Văn Thắng - Academic Reading</a>
+                <span class="badge-passage"><i class="fas fa-paragraph"></i> 7 paragraphs (A-G)</span>
+            </div>
+        </div>
+
+        <!-- Paragraph A (original 14) -->
+        <div class="para-with-drop"><div class="para-label">A</div><div class="para-content"><span class="drop-slot-passage" data-para="14" id="drop-14"></span><p>Few people pay much attention to coins; we take them for granted. Since the advent of paper currency and the abandonment of a monetary system based on intrinsic of actual value, they have been demoted to the status of change: what is left when you have paid for something with 'paper' money. There is even a belief that they will one day be obsolete, as will paper or plastic notes, and money will at last have achieved the pure status of a mathematical formulation, a system of electronic credits and debits.</p></div></div>
+        <!-- Paragraph B (original 15) -->
+        <div class="para-with-drop"><div class="para-label">B</div><div class="para-content"><span class="drop-slot-passage" data-para="15" id="drop-15"></span><p>In the modern media environment, the sheer number of visual images is overwhelming, but it makes one stop to think that coins are among the most durable of our artefacts, and future archaeologists will scrutinise coins in order to learn about their distant ancestors. This is exactly the way ancient coins have informed us for over four millennia. There are thousands of different coins, each designed to carry meaning as well as value, tiny but rich sources of documentary evidence about events and cultural attitudes, frequently produced with exquisite craftsmanship.</p></div></div>
+        <!-- Paragraph C (original 16) -->
+        <div class="para-with-drop"><div class="para-label">C</div><div class="para-content"><span class="drop-slot-passage" data-para="16" id="drop-16"></span><p>Coins in Europe date from 2,500 to 2,700 years ago, and seem to have originated in the ancient kingdom of Lydia, in what is now Turkey. Before coins, trade was based on barter: the direct trade of commodities. Barter required the physical presence of both commodities that were being traded. Metal coins were far more portable, and not subject to the same spoilage on long sea journeys as a commodity like grain might be if it became wet. However, they could also be accumulated, and these hoards could be stolen. Coins were therefore a temptation to criminals. The Greeks, however, were the first to realise the full potential of the new invention. They were a trading people of seafarers. Their civilisation, which was composed of dozens of city-states, was highly decentralised. Despite the potential for theft, the Greeks realised that they could benefit enormously from a system that used coins, because it meant that they no longer had to carry goods with them to barter.</p></div></div>
+        <!-- Paragraph D (original 17) -->
+        <div class="para-with-drop"><div class="para-label">D</div><div class="para-content"><span class="drop-slot-passage" data-para="17" id="drop-17"></span><p>The value of coins was generally based on the intrinsic value of the metal they were made of. At first this was mostly silver, and this meant that the discovery of silver mines on Greek territory actually increased the quantity of money they could produce. Had the Greek mining been on a larger scale, it could have caused problems similar to those faced by the Spanish centuries later, when so much gold from the New World was brought into their economy that it resulted in serious inflation. One advantage of intrinsic value was that coins could be weighed to determine the amount of metal they contained, so that the only thing an issuing state had to guarantee was the purity of the metal to prevent accusations of fraud and cheating, which could cause fighting and unrest. This was quite difficult to do, especially with coins made of gold, until Archimedes realised that different metals have different weight-volume ratios, and that by measuring the amount of displacement when coins were immersed in water, it was possible to establish whether gold was alloyed with silver.</p></div></div>
+        <!-- Paragraph E (original 18) -->
+        <div class="para-with-drop"><div class="para-label">E</div><div class="para-content"><span class="drop-slot-passage" data-para="18" id="drop-18"></span><p>All ancient coins were made by hand using engraved metal moulds. Many hundreds of coins were made, and as a result the moulds often cracked and new ones had to be engraved. This explains the endless variety encountered in coins with the same designs because the moulds had to be remade repeatedly, by many different artisans. One of the distinctive features of coins, in fact, is that they are the work of anonymous craftsmen, and yet each coin is an intimate reflection of the character of its city of origin. It was the Greeks who realised that coins could have a double function, as a unit of value and as a symbol of the identity of the city that issued them. The Greek view of life was deeply motivated by a spirit of competition, and coins, which circulated around the trading world, were a way of advertising the qualities of each particular city-state.</p></div></div>
+        <!-- Paragraph F (original 19) -->
+        <div class="para-with-drop"><div class="para-label">F</div><div class="para-content"><span class="drop-slot-passage" data-para="19" id="drop-19"></span><p>Interestingly, Greek coins from the city of Athens, which was the home of the greatest sculptors of the classical period, seem to have been completely disconnected from the high sculptural tradition. The beautiful features of the city's patron, Athena (with her owl on the reverse of the coin), seem to have been repeated virtually unaltered for many years. Perhaps this was because the Athenian currency had grown increasingly to be the international standard and, like the US dollar today, a uniform design implied integrity.</p></div></div>
+        <!-- Paragraph G (original 20) -->
+        <div class="para-with-drop"><div class="para-label">G</div><div class="para-content"><span class="drop-slot-passage" data-para="20" id="drop-20"></span><p>One side of a coin was always occupied by the head of a divinity, so it was a relatively small step, at around 323 BC, for Greek coins to replace that head with the portrait of the reigning monarch, a tradition that has continued in monarchies to the present day. Republics may have either symbolic heads -- going back to the older tradition of divinities -- or the features of a distinguished past head of state. The Romans adopted the Greek practice of coin design and as a result, the features of many great Romans have survived and are known to modern generations, despite the fact that the art of portrait painting was completely lost for more than a millennium following the fall of the Roman Empire.</p></div></div>
+    </div>
+
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ---------- HEADINGS DATA (i to xi) ----------
+    const headingFullTexts = [
+        { numeral: "i", text: "i Training coin makers" },
+        { numeral: "ii", text: "ii A form of regional promotion" },
+        { numeral: "iii", text: "iii More gold than silver in Greece" },
+        { numeral: "iv", text: "iv Calculating what a coin was worth" },
+        { numeral: "v", text: "v A simpler, more efficient way of trading" },
+        { numeral: "vi", text: "vi Putting a face to famous historical names" },
+        { numeral: "vii", text: "vii An uncertain future" },
+        { numeral: "viii", text: "viii Careless workmanship caused breakages" },
+        { numeral: "ix", text: "ix Unchanging coins signalled trustworthiness" },
+        { numeral: "x", text: "x Reading the writing on coins" },
+        { numeral: "xi", text: "xi Significant records of past societies" }
+    ];
+
+    // Correct heading mapping for paragraphs A(14) to G(20)
+    const correctHeadingMap = { q14: "vii", q15: "xi", q16: "v", q17: "iv", q18: "ii", q19: "ix", q20: "vi" };
+    
+    // Multiple choice correct: options A and C (question 21-22)
+    const correctMC = { A: true, C: true };
+    
+    // Summary completion answers (23-26)
+    const summaryCorrect = { q23: "civilisation", q24: "barter", q25: "silver", q26: "inflation" };
+    
+    let user = { q14:"", q15:"", q16:"", q17:"", q18:"", q19:"", q20:"", mc_selected: [], q23:"", q24:"", q25:"", q26:"" };
+    let submitted = false;
+    let dragHeadingNumeral = null;
+
+    // Helper: get heading explanation for each paragraph
+    function getHeadingExplanation(paraId, userNumeral) {
+        const correct = correctHeadingMap[`q${paraId}`];
+        let reason = "";
+        switch(paraId) {
+            case 14: reason = "Paragraph A discusses the belief that coins may become obsolete due to electronic money → 'An uncertain future' (vii)."; break;
+            case 15: reason = "Paragraph B emphasizes coins as durable artefacts that inform archaeologists about past societies → 'Significant records of past societies' (xi)."; break;
+            case 16: reason = "Paragraph C explains how coins replaced barter, making trade simpler and more efficient for Greeks → 'A simpler, more efficient way of trading' (v)."; break;
+            case 17: reason = "Paragraph D focuses on calculating coin value via metal purity, weight-volume ratios and Archimedes' method → 'Calculating what a coin was worth' (iv)."; break;
+            case 18: reason = "Paragraph E describes how coins advertised each city-state's identity and promoted regions → 'A form of regional promotion' (ii)."; break;
+            case 19: reason = "Paragraph F mentions Athens’ unchanged coin design implying trust and integrity → 'Unchanging coins signalled trustworthiness' (ix)."; break;
+            case 20: reason = "Paragraph G details portraits of monarchs and historical figures on coins → 'Putting a face to famous historical names' (vi)."; break;
+            default: reason = "Review paragraph content.";
+        }
+        return `<strong>${userNumeral === correct ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your heading: ${userNumeral || '(none)'}<br>Correct heading: ${correct} (${headingFullTexts.find(h=>h.numeral===correct)?.text || ''})<br><br>📖 ${reason}`;
+    }
+
+    function getMCExplanation(selectedArray) {
+        const selectedSet = new Set(selectedArray);
+        const isACorrect = selectedSet.has("A") && selectedSet.has("C");
+        const extra = selectedArray.filter(s => s !== "A" && s !== "C");
+        let correctMsg = "";
+        if (isACorrect && extra.length === 0) correctMsg = "✅ Correct: both A and C are selected.";
+        else correctMsg = "❌ Incorrect. ";
+        return `<strong>${(isACorrect && extra.length===0) ? '✅ Correct' : '❌ Incorrect'}</strong><br>
+                Selected: ${selectedArray.length ? selectedArray.join(", ") : "none"}<br>
+                Required: A and C (only these two statements are made by the writer)<br><br>
+                📖 Explanation: A) 'work of anonymous craftsmen' → no names recorded (para E). C) 'endless variety encountered in coins with the same designs' → same design looked different (para E). Other options are not supported.`;
+    }
+
+    function getSummaryExplanation(qNum, answer) {
+        const correct = summaryCorrect[`q${qNum}`];
+        let detail = "";
+        if (qNum === 23) detail = "Paragraph C: 'Their civilisation, which was composed of dozens of city-states' → civilisation.";
+        else if (qNum === 24) detail = "Paragraph C: 'trade was based on barter' → barter.";
+        else if (qNum === 25) detail = "Paragraph D: 'discovery of silver mines on Greek territory' → silver.";
+        else if (qNum === 26) detail = "Paragraph D: 'resulted in serious inflation' → inflation.";
+        return `<strong>${answer === correct ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your answer: "${answer || 'blank'}"<br>Correct: "${correct}"<br><br>📖 ${detail}`;
+    }
+
+    // ---------- drag & drop logic ----------
+    function onDragStart(e) {
+        const card = e.target.closest('.heading-drag');
+        if (card) {
+            dragHeadingNumeral = card.getAttribute('data-heading-num');
+            e.dataTransfer.setData("text/plain", dragHeadingNumeral);
+            card.classList.add('dragging');
+            return;
+        }
+        const dropSlot = e.target.closest('.drop-slot-passage');
+        if (dropSlot && dropSlot.classList.contains('filled')) {
+            const paraId = dropSlot.getAttribute('data-para');
+            const headingNum = user[`q${paraId}`];
+            if (headingNum) {
+                dragHeadingNumeral = headingNum;
+                e.dataTransfer.setData("text/plain", headingNum);
+                e.target.classList.add('dragging');
+            }
+        }
+    }
+    function onDragEnd(e) {
+        const card = e.target.closest('.heading-drag');
+        if (card) card.classList.remove('dragging');
+        const dropSlot = e.target.closest('.drop-slot-passage');
+        if (dropSlot) dropSlot.classList.remove('dragging');
+        dragHeadingNumeral = null;
+    }
+    function onDragOver(e) { e.preventDefault(); const slot = e.target.closest('.drop-slot-passage'); if(slot) slot.classList.add('drag-over'); }
+    function onDragLeave(e) { const slot = e.target.closest('.drop-slot-passage'); if(slot) slot.classList.remove('drag-over'); }
+    
+    function addHeadingCardToList(numeral) {
+        const container = document.getElementById('drag-headings-container');
+        if (!container) return;
+        if (container.querySelector(`.heading-drag[data-heading-num="${numeral}"]`)) return;
+        const headingData = headingFullTexts.find(h => h.numeral === numeral);
+        if (!headingData) return;
+        const card = document.createElement('div');
+        card.className = 'heading-drag';
+        card.setAttribute('draggable', 'true');
+        card.setAttribute('data-heading-num', numeral);
+        card.textContent = headingData.text;
+        card.addEventListener('dragstart', onDragStart);
+        card.addEventListener('dragend', onDragEnd);
+        container.appendChild(card);
+    }
+    
+    function rebuildHeadingsContainer() {
+        const container = document.getElementById('drag-headings-container');
+        if (!container) return;
+        container.innerHTML = '';
+        const usedNumerals = [];
+        for (let i = 14; i <= 20; i++) if (user[`q${i}`]) usedNumerals.push(user[`q${i}`]);
+        headingFullTexts.forEach(h => {
+            if (!usedNumerals.includes(h.numeral)) {
+                const card = document.createElement('div');
+                card.className = 'heading-drag';
+                card.setAttribute('draggable', 'true');
+                card.setAttribute('data-heading-num', h.numeral);
+                card.textContent = h.text;
+                card.addEventListener('dragstart', onDragStart);
+                card.addEventListener('dragend', onDragEnd);
+                container.appendChild(card);
+            }
+        });
+    }
+    
+    function onDrop(e) {
+        e.preventDefault();
+        const dropSlot = e.target.closest('.drop-slot-passage');
+        if (dropSlot) {
+            dropSlot.classList.remove('drag-over');
+            const newNumeral = dragHeadingNumeral || e.dataTransfer.getData("text/plain");
+            if (!newNumeral) return;
+            const paraId = dropSlot.getAttribute('data-para');
+            const oldNumeral = user[`q${paraId}`];
+            if (oldNumeral === newNumeral) return;
+            if (oldNumeral && oldNumeral !== "") addHeadingCardToList(oldNumeral);
+            const draggedCard = document.querySelector(`.heading-drag[data-heading-num="${newNumeral}"]`);
+            if (draggedCard && draggedCard.parentNode) draggedCard.remove();
+            user[`q${paraId}`] = newNumeral;
+            const fullText = headingFullTexts.find(h => h.numeral === newNumeral)?.text || newNumeral;
+            dropSlot.innerHTML = fullText;
+            dropSlot.classList.add('filled');
+            dropSlot.setAttribute('draggable', 'true');
+            return;
+        }
+        const container = e.target.closest('#drag-headings-container');
+        if (container) {
+            const headingNum = dragHeadingNumeral || e.dataTransfer.getData("text/plain");
+            if (!headingNum) return;
+            let paraToClear = null;
+            for (let i = 14; i <= 20; i++) if (user[`q${i}`] === headingNum) { paraToClear = i; break; }
+            if (paraToClear) {
+                user[`q${paraToClear}`] = "";
+                const slot = document.getElementById(`drop-${paraToClear}`);
+                if (slot) { slot.innerHTML = `<strong>${paraToClear}</strong>`; slot.classList.remove('filled'); slot.setAttribute('draggable', 'false'); }
+                addHeadingCardToList(headingNum);
+            }
+        }
+    }
+    
+    // ---------- render quiz interface ----------
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+        let headingsHtml = `<div class="quiz-card"><div class="section-title">📌 Questions 14–20 (Matching Headings)</div><div style="margin-bottom:8px; font-size:0.7rem;"><i class="fas fa-hand-pointer"></i> Drag headings onto paragraph slots. Drag from a paragraph back to list to remove.</div><div class="headings-container" id="drag-headings-container"></div></div>`;
+        
+        // Multiple choice 21-22
+        let mcHtml = `<div class="quiz-card"><div class="section-title">✅ Questions 21–22 (Choose TWO correct answers)</div>
+        <div style="background:#f0f4fa; padding:10px; border-radius:18px; margin-bottom:12px; font-size:0.7rem;">
+            Which TWO of these comments about ancient coins are made by the writer of the text?<br><br>
+            <div class="mc-options" id="mc-options-area">
+                <div class="mc-option"><input type="checkbox" id="mcA" value="A" ${submitted ? 'disabled' : ''} ${user.mc_selected.includes('A') ? 'checked' : ''}> <label for="mcA">A. There is no record of the names of the coin makers.</label></div>
+                <div class="mc-option"><input type="checkbox" id="mcB" value="B" ${submitted ? 'disabled' : ''} ${user.mc_selected.includes('B') ? 'checked' : ''}> <label for="mcB">B. Coins were not popular as payment for traded objects.</label></div>
+                <div class="mc-option"><input type="checkbox" id="mcC" value="C" ${submitted ? 'disabled' : ''} ${user.mc_selected.includes('C') ? 'checked' : ''}> <label for="mcC">C. Coins with the same design often looked quite different.</label></div>
+                <div class="mc-option"><input type="checkbox" id="mcD" value="D" ${submitted ? 'disabled' : ''} ${user.mc_selected.includes('D') ? 'checked' : ''}> <label for="mcD">D. Greek coins were more beautiful in design than Roman coins.</label></div>
+                <div class="mc-option"><input type="checkbox" id="mcE" value="E" ${submitted ? 'disabled' : ''} ${user.mc_selected.includes('E') ? 'checked' : ''}> <label for="mcE">E. At times, too many coins were produced in Greece.</label></div>
+            </div>
+        </div>
+        <div id="exp-mc" class="explanation-box"></div></div>`;
+        
+        let summaryHtml = `<div class="quiz-card"><div class="section-title">📝 Questions 23–26 (Summary Completion)</div>
+        <div style="background:#f0f4fa; padding:10px; border-radius:18px; margin-bottom:14px; font-size:0.7rem;">
+            Complete the summary. Write <strong>ONE WORD ONLY</strong> from the passage for each answer.
+        </div>
+        <div style="font-size:0.73rem; line-height:1.55;">
+            <strong>Greek traders and coins</strong><br><br>
+            The ancient Greek <span class="summary-input"><input type="text" id="inp-23" placeholder="23" ${submitted ? 'disabled' : ''} value="${user.q23}"></span> 
+            was made up of many city-states which were spread over a large area. Many Greeks were seafarers who travelled the seas trading. Before coins, they had to do this through 
+            <span class="summary-input"><input type="text" id="inp-24" placeholder="24" ${submitted ? 'disabled' : ''} value="${user.q24}"></span> . 
+            This meant that, whenever they set out, they had to carry a lot of goods, which could get damaged on the voyages. The Greeks liked coins; they were made of metal, and the weather and sea had little effect on them. The Greeks had a plentiful supply of 
+            <span class="summary-input"><input type="text" id="inp-25" placeholder="25" ${submitted ? 'disabled' : ''} value="${user.q25}"></span> 
+            which they mined themselves, but were able to avoid the problem of 
+            <span class="summary-input"><input type="text" id="inp-26" placeholder="26" ${submitted ? 'disabled' : ''} value="${user.q26}"></span> 
+            which the Spanish encountered much later, after they allowed too much gold from the New World to enter their economy.
+        </div>
+        <div id="exp-summary" class="explanation-box"></div></div>`;
+        
+        container.innerHTML = headingsHtml + mcHtml + summaryHtml + `<button id="submitBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+        rebuildHeadingsContainer();
+        // populate drop slots
+        for (let i = 14; i <= 20; i++) {
+            const slot = document.getElementById(`drop-${i}`);
+            if (slot) {
+                if (user[`q${i}`]) {
+                    const fullText = headingFullTexts.find(h => h.numeral === user[`q${i}`])?.text || user[`q${i}`];
+                    slot.innerHTML = fullText;
+                    slot.classList.add('filled');
+                    slot.setAttribute('draggable', 'true');
+                } else {
+                    slot.innerHTML = `<strong>${i}</strong>`;
+                    slot.classList.remove('filled');
+                    slot.setAttribute('draggable', 'false');
+                }
+            }
+        }
+        // attach drag events
+        document.querySelectorAll('.drop-slot-passage').forEach(slot => {
+            slot.removeEventListener('dragover', onDragOver);
+            slot.removeEventListener('dragleave', onDragLeave);
+            slot.removeEventListener('drop', onDrop);
+            slot.removeEventListener('dragstart', onDragStart);
+            slot.removeEventListener('dragend', onDragEnd);
+            slot.addEventListener('dragover', onDragOver);
+            slot.addEventListener('dragleave', onDragLeave);
+            slot.addEventListener('drop', onDrop);
+            slot.addEventListener('dragstart', onDragStart);
+            slot.addEventListener('dragend', onDragEnd);
+        });
+        const headingsContainer = document.getElementById('drag-headings-container');
+        if (headingsContainer) {
+            headingsContainer.addEventListener('dragover', (e) => e.preventDefault());
+            headingsContainer.addEventListener('drop', onDrop);
+        }
+        // event listeners for MC and summary if not submitted
+        if (!submitted) {
+            const checkboxes = document.querySelectorAll('#mc-options-area input[type="checkbox"]');
+            checkboxes.forEach(cb => {
+                cb.addEventListener('change', (e) => {
+                    let selected = [];
+                    document.querySelectorAll('#mc-options-area input:checked').forEach(ch => selected.push(ch.value));
+                    user.mc_selected = selected;
+                });
+            });
+            for (let i = 23; i <= 26; i++) {
+                const inp = document.getElementById(`inp-${i}`);
+                if (inp) inp.addEventListener('input', (e) => { user[`q${i}`] = e.target.value.trim().toLowerCase(); });
+            }
+            document.getElementById('submitBtn')?.addEventListener('click', evaluateQuiz);
+        } else {
+            evaluateQuiz();
+        }
+    }
+    
+    function evaluateQuiz() {
+        submitted = true;
+        let totalScore = 0;
+        // Headings 14-20
+        for (let i = 14; i <= 20; i++) {
+            const correct = correctHeadingMap[`q${i}`];
+            const isOk = (user[`q${i}`] === correct);
+            if (isOk) totalScore++;
+            let expDiv = document.getElementById(`exp-${i}`);
+            if (!expDiv) {
+                expDiv = document.createElement('div');
+                expDiv.id = `exp-${i}`;
+                expDiv.className = 'explanation-box';
+                const parent = document.getElementById(`drop-${i}`)?.parentElement?.parentElement;
+                if (parent) parent.appendChild(expDiv);
+            }
+            if (expDiv) {
+                expDiv.innerHTML = getHeadingExplanation(i, user[`q${i}`]);
+                expDiv.classList.add('show');
+            }
+        }
+        // Multiple choice 21-22 (two points)
+        let selectedMC = user.mc_selected || [];
+        const mcCorrectSet = new Set(["A","C"]);
+        const selectedSet = new Set(selectedMC);
+        let mcScore = 0;
+        if (selectedSet.has("A") && selectedSet.has("C") && selectedMC.length === 2) mcScore = 2;
+        else if (selectedSet.has("A") && selectedSet.has("C") && selectedMC.length > 2) mcScore = 1;
+        else if ((selectedSet.has("A") || selectedSet.has("C")) && selectedMC.length === 1) mcScore = 0;
+        else if ((selectedSet.has("A") && selectedSet.has("C")) === false) mcScore = 0;
+        else mcScore = 0;
+        totalScore += mcScore;
+        const mcExpDiv = document.getElementById('exp-mc');
+        if (mcExpDiv) {
+            mcExpDiv.innerHTML = getMCExplanation(selectedMC);
+            mcExpDiv.classList.add('show');
+        }
+        // Summary 23-26 (4 marks)
+        let summaryHtml = "";
+        for (let i = 23; i <= 26; i++) {
+            const isOk = (user[`q${i}`] === summaryCorrect[`q${i}`]);
+            if (isOk) totalScore++;
+            summaryHtml += `<p>${getSummaryExplanation(i, user[`q${i}`])}</p>`;
+        }
+        const sumExp = document.getElementById('exp-summary');
+        if (sumExp) {
+            sumExp.innerHTML = `<strong>📋 Summary results (23–26)</strong>${summaryHtml}`;
+            sumExp.classList.add('show');
+        }
+        document.getElementById('scoreDisplay').innerText = `${totalScore} / 13`;
+        // disable all interactive components
+        document.querySelectorAll('select, input, .heading-drag, .drop-slot-passage, .btn-submit, .mc-option input').forEach(el => { if (el.id !== 'resetQuizBtn') el.disabled = true; });
+        document.querySelectorAll('.heading-drag').forEach(el => el.setAttribute('draggable', 'false'));
+        const sb = document.getElementById('submitBtn');
+        if (sb) sb.disabled = true;
+    }
+    
+    function resetAll() {
+        user = { q14:"", q15:"", q16:"", q17:"", q18:"", q19:"", q20:"", mc_selected: [], q23:"", q24:"", q25:"", q26:"" };
+        submitted = false;
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+    }
+    
+    document.getElementById('resetQuizBtn')?.addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
